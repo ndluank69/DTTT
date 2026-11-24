@@ -1,6 +1,6 @@
 # DỰ ÁN MẠCH ĐIỆN TỬ — DTTT
 
-> **Tên mạch:** Mạch khuếch đại công suất âm thanh 5 W / 8 Ω (ngõ vào jack 3.5 mm)
+> **Tên mạch:** Mạch khuếch đại công suất âm thanh 5 W / 8 Ω: op-amp + tầng đẩy kéo lớp AB rời (ngõ vào jack 3.5 mm)
 > **Thành viên:** _(điền tên)_
 > **Ngày bắt đầu:** 2026-11-24 · **Hạn nộp:** _(điền)_
 
