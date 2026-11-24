@@ -1,0 +1,32 @@
+# KiCad
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+*.kicad_prl
+
+# Altium
+History/
+__Previews/
+*.PcbDoc.htm
+Project Logs for */
+
+# Proteus
+*.pdsbak
+*.workspace
+Project Backups/
+
+# LTspice / Multisim
+*.raw
+*.log
+*.op.raw
+*.ms14 (Backup)*
+
+# Office / hệ điều hành
+~$*
+*.tmp
+.~lock.*
+.DS_Store
+Thumbs.db
