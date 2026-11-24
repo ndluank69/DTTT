@@ -30,3 +30,7 @@ Project Backups/
 .~lock.*
 .DS_Store
 Thumbs.db
+
+# draw.io (file tạm khi đang mở)
+*.dtmp
+.$*

@@ -4,8 +4,8 @@
 **Đầu vào:** `01_Input/`, `02_Output/`.
 
 ## Đầu ra bắt buộc
-- [ ] `03_SoDoKhoi_v1.0.<drawio|png|pdf>` — sơ đồ khối (khuyến nghị draw.io, giữ cả file gốc + ảnh xuất)
-- [ ] `03_MoTaKhoi_v1.0.md` — bảng mô tả từng khối
+- [x] `03_SoDoKhoi_v1.0.drawio` + `.png` + `.pdf` — sơ đồ khối (khuyến nghị draw.io, giữ cả file gốc + ảnh xuất)
+- [x] `03_MoTaKhoi_v1.0.md` — bảng mô tả từng khối
 
 ## Mẫu bảng mô tả khối
 
@@ -15,6 +15,6 @@
 | K2 | | | | |
 
 ## Checklist hoàn thành (Gate → Bước 4)
-- [ ] Mọi Input (I1, I2…) và Output (O1, O2…) đều xuất hiện trên sơ đồ
-- [ ] Mũi tên chỉ rõ hướng tín hiệu, có ghi mức tín hiệu giữa các khối
-- [ ] Mỗi khối có linh kiện chính dự kiến
+- [x] Mọi Input (I1, I2…) và Output (O1, O2…) đều xuất hiện trên sơ đồ
+- [x] Mũi tên chỉ rõ hướng tín hiệu, có ghi mức tín hiệu giữa các khối
+- [x] Mỗi khối có linh kiện chính dự kiến

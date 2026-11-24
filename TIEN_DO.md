@@ -6,7 +6,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · 🔁 Làm lại
 |---|---|---|---|---|---|---|
 | 1 | Xác định Input | | 2026-11-24 | 2026-11-24 | ✅ | v1.3. Còn đo thực tế mức tín hiệu (#4), làm ở Bước 6 |
 | 2 | Xác định Output | | 2026-11-24 | 2026-11-24 | ✅ | v1.3: 5 W / 8 Ω, nguồn 24 V, O1–O9 |
-| 3 | Vẽ sơ đồ khối | | 2026-11-24 | | 🟨 | Đã có sơ đồ khối `03_SoDoKhoi_v1.0.drawio` và `03_MoTaKhoi_v1.0.md`. Chờ duyệt, xuất PNG |
+| 3 | Vẽ sơ đồ khối | | 2026-11-24 | 2026-11-24 | ✅ | Sơ đồ khối v1.0 đã duyệt (drawio, png, pdf). Ảnh báo cáo: `10_BaoCao/HinhAnh/Hinh_3_1_SoDoKhoi.png` |
 | 4 | Vẽ sơ đồ nguyên lý | | | | ⬜ | |
 | 5 | Mô phỏng mạch | | | | ⬜ | |
 | 6 | Làm nguyên mẫu (whiteboard) | | | | ⬜ | |
