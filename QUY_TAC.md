@@ -26,6 +26,7 @@
 - **Không dấu tiếng Việt, không khoảng trắng** trong tên file/thư mục (phần mềm EDA và mô phỏng hay lỗi với Unicode). Dùng `_` hoặc `-`.
 - Ngày viết dạng `YYYY-MM-DD` để sắp xếp đúng thứ tự.
 - Ảnh chụp: `<Buoc>_<MoTa>_<YYYY-MM-DD>_<STT>.jpg`, VD `08_HanXong_MatTren_2026-12-10_01.jpg`.
+- **Ngoại lệ: project KiCad** (`04_SoDoNguyenLy/KiCad/KhuechDai5W.*`) giữ **tên cố định**, vì KiCad liên kết file nguyên lý với file PCB theo tên. Phiên bản ghi ở ô **Rev** trong khung tên của bản vẽ, lịch sử quản lý bằng git. File xuất (PDF, PNG, Gerber) vẫn đặt tên theo quy tắc, VD `04_NguyenLy_v1.0.pdf`. File PCB ở Bước 7 nằm **cùng thư mục KiCad** này, không chép sang `07_PCB/File/`.
 
 ## 3. Quy tắc phiên bản
 

@@ -4,6 +4,7 @@ Ghi mới nhất lên trên. Mỗi dòng: ngày · bước · file/phiên bản 
 
 | Ngày | Bước | File / Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|---|
+| 2026-11-24 | 4 | `KiCad/KhuechDai5W.kicad_sch` Rev 1.0, `04_BOM_v1.1.csv` | Vẽ nguyên lý KiCad theo bố cục mạch mẫu (34 linh kiện, 23 nút). ERC 0 lỗi/0 cảnh báo. Netlist đối chiếu khớp 23/23 nút với bảng kết nối trong `04_TinhToan_v1.0` §0. Thêm TP1 (M), TP2 (E1), TP3 (GND). Gán footprint cho mọi linh kiện | TP dùng để chỉnh V(M) và dòng tĩnh. Project KiCad giữ tên cố định (QUY_TAC §2) |
 | 2026-11-24 | 3–4 | `04_TinhToan_v1.0.md`, `04_BOM_v1.0.csv`, `03_SoDoKhoi_v1.1`, `03_MoTaKhoi_v1.1` | Tính toán: V_M = 12,2 V (chỉnh bằng RV1), I_C3 = 2,8 mA (R3 = R5 = 1,8k), I_q = 25 mA (RV2 500 Ω), Av ≈ 15,3 (R1 120k, R8 1k). Đổi Q3 2N3904 → **BC547C**, biến trở âm lượng A100K → **A10K**, R4 100 → 22 Ω, C1 → 10 µF. Cầu chì T1,5 A. Sơ đồ khối cập nhật v1.1 | BC547C có β cao nên điểm giữa ổn định hơn. A10K cho đường vặn âm lượng đều. R4 nhỏ để tăng biên độ âm. Chi tiết ở §8 của file tính toán |
 | 2026-11-24 | 3 | `03_SoDoKhoi_v1.0.png/.pdf` | Duyệt sơ đồ khối, xuất ảnh, hoàn thành Bước 3 | Người dùng xác nhận "Ổn rồi" |
 | 2026-11-24 | 3 | `03_SoDoKhoi_v1.0.drawio`, `03_MoTaKhoi_v1.0.md` | Sơ đồ khối 6 khối K0–K5 + đường hồi tiếp và bootstrap. Bảng mô tả khối, đối chiếu I/O | Theo phương án B |

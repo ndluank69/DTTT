@@ -5,7 +5,7 @@
 
 | Thư mục | Chứa gì |
 |---|---|
-| `File/` | File PCB gốc |
+| `File/` | (không dùng) File PCB nằm trong project KiCad `04_SoDoNguyenLy/KiCad/` (xem QUY_TAC §2) |
 | `Gerber/` | Gerber + drill, nén thành `07_Gerber_vX.Y.zip` |
 | `HinhAnh/` | Ảnh 2D/3D, bản in 1:1 để kiểm tra footprint |
 
