@@ -4,6 +4,8 @@ Ghi mới nhất lên trên. Mỗi dòng: ngày · bước · file/phiên bản 
 
 | Ngày | Bước | File / Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|---|
+| 2026-11-24 | 1–3 | `01_Input_v1.3.md`, `02_Output_v1.3.md`, `03_PhuongAn_v1.0.md` | **Chốt phương án B:** nguồn đơn 24 V, TIP122/TIP127, bootstrap, Re 0,47 Ω, 3 × 1N4148 + biến trở 200 Ω, hồi tiếp R1 từ điểm giữa. Bỏ Rf/Rg của op-amp. Output O1–O9 (thêm O4 điểm giữa 12 V, O7 dòng tĩnh 20–30 mA, O9 nghe thử). Input thêm cầu chì, diode chống ngược cực | Người dùng chọn B để giữ 5 W. Linh kiện được tự chọn. Bản cũ ở `99_LuuTru/` |
+| 2026-11-24 | 3 | `03_PhuongAn_v0.1.md` | Phân tích mạch mẫu đẩy kéo AB 12 V. Đề xuất phương án B (24 V, Darlington, bootstrap, Re, hồi tiếp từ điểm giữa) và phương án A (12 V) | Đề bài dựa trên mạch mẫu, không dùng op-amp (R4). Kiến trúc op-amp ở v1.2 bị bỏ |
 | 2026-11-24 | 1–2 | `01_Input_v1.2.md`, `02_Output_v1.2.md` | Kiến trúc: op-amp + **tầng đẩy kéo lớp AB rời**, hồi tiếp toàn mạch. Thêm O6 (méo giao điểm), O7 (dòng tĩnh), O8 (nhiệt độ). Nguồn dự kiến ±15 V. Rf, Rg, A100K giữ nguyên | Đề bài yêu cầu tự thiết kế tầng công suất, không dùng IC công suất (R3 trong `00_TaiLieu/DeBai/YEU_CAU.md`). Bản v1.1 ở `99_LuuTru/` |
 | 2026-11-24 | 2 | `02_Output_v1.1.md` | Rg 1,8 kΩ → **1,5 kΩ**, Av 13,2 → **15,7** (23,9 dB). Fc tụ Rg 4 Hz → 4,8 Hz | Bù suy giảm 0,909 của mạch vào; dư ~13% để đạt 5 W với nguồn 0,5 Vrms. Bản cũ ở `99_LuuTru/02/` |
 | 2026-11-24 | 1 | `01_Input_v1.1.md` | Biến trở A10K → **A100K** | A10K + R cộng 10k chỉ còn 65% tín hiệu (~2,3 W); A100K còn 91%, Zin ≈ 18,3 kΩ/kênh. Bản cũ ở `99_LuuTru/01/` |

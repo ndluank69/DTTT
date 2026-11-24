@@ -4,7 +4,7 @@
 **Đầu vào:** `01_Input/`, đề bài.
 
 ## Đầu ra bắt buộc
-- [ ] `02_Output_v1.0.md` — bảng thông số đầu ra (mẫu bên dưới)
+- [x] `02_Output_v1.3.md` — bảng thông số đầu ra (mẫu bên dưới)
 
 ## Mẫu bảng thông số Output
 
@@ -14,6 +14,6 @@
 | O2 | | | | | | | |
 
 ## Checklist hoàn thành (Gate → Bước 3)
-- [ ] Mỗi đầu ra có giá trị + dung sai cụ thể (đo được, không mơ hồ)
-- [ ] Mỗi đầu ra có "Cách đo kiểm" → sẽ dùng làm test case ở Bước 9
-- [ ] Input và Output nhất quán (đủ công suất, đủ dải)
+- [x] Mỗi đầu ra có giá trị + dung sai cụ thể (đo được, không mơ hồ)
+- [x] Mỗi đầu ra có "Cách đo kiểm" → sẽ dùng làm test case ở Bước 9
+- [x] Input và Output nhất quán (đủ công suất, đủ dải)

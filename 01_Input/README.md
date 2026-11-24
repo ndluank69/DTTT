@@ -4,7 +4,7 @@
 **Đầu vào:** Đề bài (`00_TaiLieu/DeBai/`).
 
 ## Đầu ra bắt buộc
-- [ ] `01_Input_v1.0.md` — bảng thông số đầu vào (mẫu bên dưới)
+- [x] `01_Input_v1.3.md` — bảng thông số đầu vào (mẫu bên dưới)
 
 ## Mẫu bảng thông số Input
 
@@ -14,7 +14,7 @@
 | I2 | | | | | | | | |
 
 ## Checklist hoàn thành (Gate → Bước 2)
-- [ ] Mọi đầu vào đều có dải giá trị và đơn vị
-- [ ] Đã xác định nguồn cấp (điện áp, dòng tối đa có thể cung cấp)
-- [ ] Đã xét trường hợp xấu: quá áp, ngược cực, nhiễu
-- [ ] Đã đối chiếu với đề bài
+- [x] Mọi đầu vào đều có dải giá trị và đơn vị
+- [x] Đã xác định nguồn cấp (điện áp, dòng tối đa có thể cung cấp)
+- [x] Đã xét trường hợp xấu: quá áp, ngược cực, nhiễu
+- [x] Đã đối chiếu với đề bài
