@@ -1,1 +1,30 @@
 STT,Ky_hieu,Gia_tri,Footprint,So_luong,Ma_LK,Ghi_chu
+1,Q1,TIP122,TO-220,1,TIP122,Darlington NPN 100V 5A - gắn tản nhiệt
+2,Q2,TIP127,TO-220,1,TIP127,Darlington PNP 100V 5A - gắn tản nhiệt
+3,Q3,BC547C,TO-92,1,BC547C,hFE 420-800 (thay thế: BC550C / BC549C)
+4,D1 D2 D3,1N4148,DO-35,3,1N4148,Phân cực AB - áp sát tản nhiệt
+5,D4,1N5822,DO-201AD,1,1N5822,Schottky 3A 40V chống ngược cực
+6,R1,120k,Trở 1/4W,1,,Hồi tiếp M -> B
+7,R2,6.8k,Trở 1/4W,1,,Phân cực base Q3
+8,R3 R5,1.8k,Trở 1/4W,2,,Bootstrap
+9,R4,22,Trở 1/4W,1,,Emitter Q3
+10,R6 R7,10k,Trở 1/4W,2,,Cộng L+R
+11,R8,1k,Trở 1/4W,1,,R_vào
+12,R9 R10,0.47,Trở công suất 2W,2,,Re tầng ra
+13,R11,10,Trở 1/2W,1,,Zobel
+14,RV1,2k,Trimmer 3296W,1,3296W-202,Chỉnh điểm giữa 12.2V
+15,RV2,500,Trimmer 3296W,1,3296W-501,Chỉnh dòng tĩnh - ĐỂ 0 Ω KHI BẬT LẦN ĐẦU
+16,RV3,A10K,Biến trở log 9mm/16mm,1,,Âm lượng
+17,C1,10uF/25V,Điện phân D5,1,,Ghép vào - cực (+) về phía R8
+18,C2,2200uF/35V,Điện phân D16,1,,Tụ ra loa
+19,C3,100uF/35V,Điện phân D8,1,,Bootstrap - cực (+) về phía R3/R5
+20,C4,2200uF/35V,Điện phân D16,1,,Lọc nguồn
+21,C5,100nF,Tụ gốm/film P5,1,,Lọc nguồn cao tần
+22,C6,100nF/100V,Tụ film P5,1,,Zobel
+23,F1,T1.5A,Cầu chì 5x20 + đế,1,,Loại chậm
+24,J1,Jack 3.5mm TRS,Jack PJ-320/PJ-307,1,,Ngõ vào điện thoại
+25,J2,Jack DC 5.5x2.1,DC-005,1,,Ngõ vào adapter 24V
+26,J3,Domino 2 chân,Terminal P5.08,1,,Ngõ ra loa
+27,HS1,Tản nhiệt TO-220,≤7 °C/W (chung) hoặc 2 x ≤14 °C/W,1,,Kèm 2 đệm mica + ống lót + keo tản nhiệt
+28,LS1,Loa 8Ω ≥10W,Ngoài mạch,1,,
+29,PS1,Adapter 24V ≥1.5A,Ngoài mạch,1,,Jack 5.5x2.1 dương giữa

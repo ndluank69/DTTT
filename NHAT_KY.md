@@ -4,6 +4,7 @@ Ghi mới nhất lên trên. Mỗi dòng: ngày · bước · file/phiên bản 
 
 | Ngày | Bước | File / Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|---|
+| 2026-11-24 | 3–4 | `04_TinhToan_v1.0.md`, `04_BOM_v1.0.csv`, `03_SoDoKhoi_v1.1`, `03_MoTaKhoi_v1.1` | Tính toán: V_M = 12,2 V (chỉnh bằng RV1), I_C3 = 2,8 mA (R3 = R5 = 1,8k), I_q = 25 mA (RV2 500 Ω), Av ≈ 15,3 (R1 120k, R8 1k). Đổi Q3 2N3904 → **BC547C**, biến trở âm lượng A100K → **A10K**, R4 100 → 22 Ω, C1 → 10 µF. Cầu chì T1,5 A. Sơ đồ khối cập nhật v1.1 | BC547C có β cao nên điểm giữa ổn định hơn. A10K cho đường vặn âm lượng đều. R4 nhỏ để tăng biên độ âm. Chi tiết ở §8 của file tính toán |
 | 2026-11-24 | 3 | `03_SoDoKhoi_v1.0.png/.pdf` | Duyệt sơ đồ khối, xuất ảnh, hoàn thành Bước 3 | Người dùng xác nhận "Ổn rồi" |
 | 2026-11-24 | 3 | `03_SoDoKhoi_v1.0.drawio`, `03_MoTaKhoi_v1.0.md` | Sơ đồ khối 6 khối K0–K5 + đường hồi tiếp và bootstrap. Bảng mô tả khối, đối chiếu I/O | Theo phương án B |
 | 2026-11-24 | 1–3 | `01_Input_v1.3.md`, `02_Output_v1.3.md`, `03_PhuongAn_v1.0.md` | **Chốt phương án B:** nguồn đơn 24 V, TIP122/TIP127, bootstrap, Re 0,47 Ω, 3 × 1N4148 + biến trở 200 Ω, hồi tiếp R1 từ điểm giữa. Bỏ Rf/Rg của op-amp. Output O1–O9 (thêm O4 điểm giữa 12 V, O7 dòng tĩnh 20–30 mA, O9 nghe thử). Input thêm cầu chì, diode chống ngược cực | Người dùng chọn B để giữ 5 W. Linh kiện được tự chọn. Bản cũ ở `99_LuuTru/` |
