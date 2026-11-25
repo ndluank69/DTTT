@@ -1,0 +1,13 @@
+* DC: diem lam viec sau khi chinh RV1, RV2 (O4, O7)
+* Sinh tu 05_ChayMoPhong_v2.2.py - than mach: 05_MachChinh_v2.2.cir
+.param RV1=1769.95 RV2=212.32 VOL=1.00000 RLOAD=8.0
+.include 05_MachChinh_v2.2.cir
+.include Models/05_ThuVienModel_v2.2.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADP J2P 0 DC 24.0
+VL JT 0 DC 0 AC 1
+VR JR 0 DC 0 AC 1
+.op
+.end

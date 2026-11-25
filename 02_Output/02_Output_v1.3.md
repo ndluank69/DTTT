@@ -1,6 +1,6 @@
 # BƯỚC 2 — THÔNG SỐ OUTPUT · v1.3
 
-> Cập nhật: 2026-11-24 · Tham chiếu Input: `01_Input/01_Input_v1.3.md` · Phương án: `03_SoDoKhoi/03_PhuongAn_v1.0.md` (B)
+> Cập nhật: 2026-11-24 · Tham chiếu Input: `01_Input/01_Input_v1.5.md` · Phương án: `03_SoDoKhoi/03_PhuongAn_v1.0.md` (B)
 
 ## 0. Kiến trúc
 

@@ -31,7 +31,7 @@
 | Không tín hiệu (dòng tĩnh) | ≈ 45 mA (tầng khuếch đại ≈ 28 mA + relay ≈ 14 mA + mạch trễ ≈ 3 mA) | ≈ 1,1 W |
 | Ra 5 W sine | ≈ 0,40 A trung bình | ≈ 9,5 W (hiệu suất toàn mạch ≈ 53%) |
 
-Adapter 1,5 A dư khoảng 4 lần cho các đỉnh nhạc. Số liệu theo mô phỏng `05_KetQuaMoPhong_v2.1`.
+Adapter 1,5 A dư khoảng 4 lần cho các đỉnh nhạc. Số liệu theo mô phỏng `05_KetQuaMoPhong_v2.2` (nguyên lý Rev 2.2).
 
 - **Adapter tối thiểu:** relay trễ loa chỉ đóng khi adapter ≥ 19,1–20,7 V (tuỳ sai số zener BZX55C16, danh định 19,6 V). Dải I2 (22,8–25,2 V) dư ≥ 2,1 V.
 

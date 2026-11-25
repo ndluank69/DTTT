@@ -11,10 +11,10 @@
 | `Xuat/` | PDF/PNG xuất từ sơ đồ (dùng cho báo cáo) |
 
 ## Đầu ra bắt buộc
-- [x] File nguyên lý `KiCad/KhuechDai5W.kicad_sch` (Rev 2.1)
+- [x] File nguyên lý `KiCad/KhuechDai5W.kicad_sch` (Rev 2.2)
 - [x] `TinhToan/04_TinhToan_vX.Y.md` — công thức → kết quả → giá trị chuẩn chọn (E12/E24)
 - [x] `BOM/04_BOM_vX.Y.csv` — cột: `STT, Ky_hieu, Gia_tri, Footprint, So_luong, Ma_LK, Ghi_chu`
-- [x] `Xuat/04_NguyenLy_v2.1.pdf` (+ `.png`, `04_ERC_v2.1.rpt`)
+- [x] `Xuat/04_NguyenLy_v2.2.pdf` (+ `.png`, `04_ERC_v2.2.rpt`)
 
 ## Checklist hoàn thành (Gate → Bước 5)
 - [x] Chạy ERC (Electrical Rule Check) không còn lỗi
