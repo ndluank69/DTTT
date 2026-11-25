@@ -4,11 +4,11 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · 🔁 Làm lại
 
 | Bước | Nội dung | Người phụ trách | Bắt đầu | Hạn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|---|
-| 1 | Xác định Input | | 2026-11-24 | 2026-11-24 | ✅ | v1.3. Còn đo thực tế mức tín hiệu (#4), làm ở Bước 6 |
+| 1 | Xác định Input | | 2026-11-24 | 2026-11-25 | ✅ | v1.5 (dòng tiêu thụ tính cả relay; adapter tối thiểu cho relay). Còn đo thực tế mức tín hiệu (#4), làm ở Bước 6 |
 | 2 | Xác định Output | | 2026-11-24 | 2026-11-24 | ✅ | v1.3: 5 W / 8 Ω, nguồn 24 V, O1–O9 |
-| 3 | Vẽ sơ đồ khối | | 2026-11-24 | 2026-11-24 | ✅ | Sơ đồ khối v1.1 (cập nhật linh kiện theo tính toán). Ảnh báo cáo: `10_BaoCao/HinhAnh/Hinh_3_1_SoDoKhoi.png` |
-| 4 | Vẽ sơ đồ nguyên lý | | 2026-11-24 | | 🟨 | Nguyên lý KiCad Rev 1.0: ERC 0 lỗi, netlist khớp bảng kết nối. Còn: người dùng duyệt + gom datasheet vào `00_TaiLieu/Datasheet/` |
-| 5 | Mô phỏng mạch | | | | ⬜ | |
+| 3 | Vẽ sơ đồ khối | | 2026-11-24 | 2026-11-25 | ✅ | Sơ đồ khối v1.3 (K3 nhân Vbe, K6 relay trễ loa). Ảnh báo cáo: `10_BaoCao/HinhAnh/Hinh_3_1_SoDoKhoi.png` |
+| 4 | Vẽ sơ đồ nguyên lý | | 2026-11-24 | 2026-11-25 | ✅ | Nguyên lý KiCad **Rev 2.1** (R2 7,5k, nhân Vbe Q4, relay trễ loa K6, zener 16 V): ERC 0 lỗi, netlist khớp 28/28 nút với mô phỏng. Datasheet 8/8 (thụ động miễn). Người dùng chốt 2026-11-25 |
+| 5 | Mô phỏng mạch | | 2026-11-25 | 2026-11-25 | ✅ | Mô phỏng v2.1 trên Rev 2.1: **O1–O7, O9 đạt** (5 W THD 0,42%, P_xén 6,34 W, bụp bật nguồn 20 mV). O8 đo ở Bước 6/9. Người dùng chốt 2026-11-25. Xem `05_KetQuaMoPhong_v2.1.md` |
 | 6 | Làm nguyên mẫu (whiteboard) | | | | ⬜ | |
 | 7 | Thiết kế PCB | | | | ⬜ | |
 | 8 | Đặt mạch → hàn linh kiện | | | | ⬜ | |
@@ -27,5 +27,9 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · 🔁 Làm lại
 | 6 | 2026-11-24 | 3–4 | Chọn cách phân cực AB và chống trôi nhiệt | **Đã chốt:** 3 × 1N4148 + trimmer 500 Ω (RV2), Re 0,47 Ω, I_q = 25 mA (V_Re ≈ 11,8 mV). Xem `04_TinhToan_v1.0.md` §4 | ✅ Đóng |
 | 7 | 2026-11-24 | 1–4 | Mạch mẫu 12 V chỉ đạt ~0,1 W với loa 8 Ω (thiếu bootstrap). Kể cả khi đã sửa, 12 V cũng chỉ được ~0,7 W | **Đã chốt phương án B:** 24 V, TIP122/TIP127, 5 W. Xem `03_PhuongAn_v1.0.md` | ✅ Đóng |
 | 8 | 2026-11-24 | 1, 4 | Biến trở A100K (chốt ở v1.1 cho op-amp) có thể không còn phù hợp. Mạch transistor dùng hồi tiếp song song có trở kháng vào ≈ R_vào (vài–vài chục kΩ) | **Đã chốt: A10K**, R1 = 120k, R8 = 1k, C1 = 10 µF → Av ≈ 15,3. A100K vặn quá gắt (−18 dB ở 75%). Xem `04_TinhToan_v1.0.md` §6 | ✅ Đóng |
-| 9 | 2026-11-24 | 5–6 | Tiếng "bụp" khi bật nguồn do C2 nạp qua loa (V_M 0 → 12 V) | Mô phỏng quá độ ở Bước 5. Nếu lớn: thêm khởi động mềm hoặc relay trễ | Mở |
-| 10 | 2026-11-24 | 4–5 | Các giá trị Vbe, Vce(sat) Darlington là ước lượng, P_clip ≈ 6 W chỉ là tính tay | Kiểm chứng bằng mô phỏng (Bước 5) với model SPICE TIP122/TIP127 | Mở |
+| 9 | 2026-11-24 | 5–6 | Tiếng "bụp" khi bật nguồn do C2 nạp qua loa (V_M 0 → 12 V) | Mô phỏng Rev 1.0: xung 9,2 V / 1,15 A trên loa. **Rev 2.0: thêm K6 relay trễ loa** (đóng sau 2,16 s, nhả 2,5 ms khi rút adapter) → còn 13 mV | ✅ Đóng (nghe thử lại ở Bước 9) |
+| 10 | 2026-11-24 | 4–5 | Các giá trị Vbe, Vce(sat) Darlington là ước lượng, P_clip ≈ 6 W chỉ là tính tay | Kiểm chứng bằng mô phỏng (Bước 5) với model SPICE TIP122/TIP127 | ✅ Đóng: model onsemi cho P_xén (THD 1%) = 6,30 W @ 24 V, 5,54 W @ 22,8 V |
+| 11 | 2026-11-25 | 4–5 | RV1 phải vặn 96% (1 921 / 2 000 Ω) mới đạt V_M = 12,2 V; khoảng chỉnh 12,13–14,47 V | **Rev 2.0: R2 = 7,5k** → RV1 = 1 219 Ω (61%), khoảng chỉnh 11,52–13,51 V | ✅ Đóng |
+| 12 | 2026-11-25 | 4–5 | Dòng tĩnh trôi: 25 → 41 mA ở 60 °C (+0,47 mA/°C); 13–42 mA khi nguồn ±5%. O7 không đạt | **Rev 2.0: nhân Vbe Q4 BD139** + R12 2,2k + R13 560 + RV2 500. I_q: 60 °C = 16,3 mA (giảm, an toàn); nguồn ±5% = 20,4–29,7 mA | ✅ Đóng (đo lại ở Bước 6) |
+| 13 | 2026-11-25 | 4–5 | Model BD139 của onsemi sai Vbe ở dòng nhỏ (0,32 V @ 2 mA); thông số relay SRD-24VDC (cuộn 1 600 Ω, hút 18 V) chưa đối chiếu datasheet | **2026-11-25 đối chiếu datasheet:** relay SRD-24VDC-SL-C (loại L 0,36 W) đúng 1 600 Ω / 15 mA, hút ≤ 75% = 18 V, nhả ≥ 10% = 2,4 V, sơ đồ chân khớp footprint KiCad (chân 3 = NO, 4 = NC) ✓. Datasheet BD139 (ST) không cho Vbe ở dòng nhỏ → vẫn phải đo ở Bước 6 | Mở → đo ở Bước 6 (I_q theo nhiệt) |
+| 14 | 2026-11-25 | 4–5 | Zener BZX55C18 có Vz = 16,8–19,1 V (datasheet Vishay). Mô phỏng: Vz 19,1 V thì relay cần adapter ≥ 22,4 V mới đóng, chỉ dư 0,4 V so với 22,8 V (−5%), adapter sụt áp khi tải nặng có thể làm relay nhả. Trễ bật 1,8–2,6 s | **Rev 2.1: D5 → BZX55C16, R15 56k → 68k.** Adapter tối thiểu 19,1–20,7 V (dư ≥ 2,1 V), trễ 1,84–2,33 s | ✅ Đóng |

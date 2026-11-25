@@ -1,0 +1,16 @@
+* AC: dap ung tan so jack -> loa (O2, O3)
+* Sinh tu 05_ChayMoPhong_v2.0.py - than mach: 05_MachChinh_v2.0.cir
+.param RV1=1218.84 RV2=212.32 VOL=1.00000 RLOAD=8.0
+.include 05_MachChinh_v2.0.cir
+.include Models/05_ThuVienModel_v2.0.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADP J2P 0 DC 24.0
+VL JT 0 DC 0 AC 1
+VR JR 0 DC 0 AC 1
+* Phan tich AC: cong tac SW cua ngspice khong giu trang thai dong khi
+* tuyen tinh hoa, nen dat dien tro tiep diem relay (dong) song song SK1
+RK1AC OUT SPK 0.05
+.ac dec 100 1 1meg
+.end

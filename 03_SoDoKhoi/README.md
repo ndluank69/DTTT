@@ -4,8 +4,8 @@
 **Đầu vào:** `01_Input/`, `02_Output/`.
 
 ## Đầu ra bắt buộc
-- [x] `03_SoDoKhoi_v1.1.drawio` + `.png` + `.pdf` — sơ đồ khối (khuyến nghị draw.io, giữ cả file gốc + ảnh xuất)
-- [x] `03_MoTaKhoi_v1.1.md` — bảng mô tả từng khối
+- [x] `03_SoDoKhoi_v1.3.drawio` + `.png` + `.pdf` — sơ đồ khối (khuyến nghị draw.io, giữ cả file gốc + ảnh xuất)
+- [x] `03_MoTaKhoi_v1.3.md` — bảng mô tả từng khối
 
 ## Mẫu bảng mô tả khối
 

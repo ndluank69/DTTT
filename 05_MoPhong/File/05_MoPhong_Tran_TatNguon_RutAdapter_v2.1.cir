@@ -1,0 +1,16 @@
+* Tran: dang chay on dinh, rut adapter tai t = 0,2 s (O9)
+* Sinh tu 05_ChayMoPhong_v2.1.py - than mach: 05_MachChinh_v2.1.cir
+.param RV1=1218.84 RV2=212.32 VOL=1.00000 RLOAD=8.0
+.include 05_MachChinh_v2.1.cir
+.include Models/05_ThuVienModel_v2.1.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADPS J2S 0 DC 24.0
+SADP J2S J2P NCT 0 SWADP
+VCT NCT 0 PWL(0 1 0.2 1 0.2001 0)
+.model SWADP SW(VT=0.5 VH=0.1 RON=0.01 ROFF=1E9)
+VL JT 0 DC 0
+VR JR 0 DC 0
+.tran 50u 1.5 0 50u
+.end

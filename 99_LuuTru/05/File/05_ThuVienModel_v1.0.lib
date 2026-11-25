@@ -1,0 +1,15 @@
+* 05_ThuVienModel_v1.0.lib - Model SPICE cho linh kien tin hieu nho
+* TIP122 / TIP127: dung model chinh hang onsemi (TIP122.lib, TIP127.lib)
+*
+* BC547C - model Philips/NXP (thu vien chuan LTspice standard.bjt)
+.model BC547C NPN(IS=7.59E-15 VAF=73.4 BF=480 IKF=0.0962 NE=1.2665 ISE=3.278E-15
++ IKR=0.03 ISC=2.00E-13 NC=1.2 NR=1 BR=5 RC=0.25 CJC=6.33E-12 FC=0.5 MJC=0.33
++ VJC=0.65 CJE=1.25E-11 MJE=0.55 VJE=0.65 TF=4.26E-10 ITF=0.6 VTF=3 XTF=20
++ RB=100 IRB=0.0001 RBM=10 RE=0.5 TR=1.50E-07)
+*
+* 1N4148 - diode tin hieu (thu vien chuan LTspice standard.dio)
+.model 1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n)
+*
+* 1N5822 - Schottky 3 A 40 V. Hieu chinh theo datasheet:
+*   VF ~ 0,38 V @ 1 A ; VF ~ 0,525 V @ 3 A (max datasheet)
+.model 1N5822 D(IS=4.1E-7 RS=0.04 N=1.0 CJO=400p M=0.5 VJ=0.4 BV=40 IBV=1m EG=0.69 XTI=2)

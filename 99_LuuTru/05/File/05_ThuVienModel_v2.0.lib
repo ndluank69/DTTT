@@ -1,0 +1,32 @@
+* 05_ThuVienModel_v2.0.lib - Model SPICE cho linh kien (tru TIP122/TIP127 dung file onsemi)
+*
+* BC547C - model Philips/NXP (thu vien chuan LTspice standard.bjt). Dung cho Q3, Q5, Q6
+.model BC547C NPN(IS=7.59E-15 VAF=73.4 BF=480 IKF=0.0962 NE=1.2665 ISE=3.278E-15
++ IKR=0.03 ISC=2.00E-13 NC=1.2 NR=1 BR=5 RC=0.25 CJC=6.33E-12 FC=0.5 MJC=0.33
++ VJC=0.65 CJE=1.25E-11 MJE=0.55 VJE=0.65 TF=4.26E-10 ITF=0.6 VTF=3 XTF=20
++ RB=100 IRB=0.0001 RBM=10 RE=0.5 TR=1.50E-07)
+*
+* BD139 - model HIEU CHINH (Q4, mach nhan Vbe).
+*   Model onsemi BD139.LIB (IS=1e-9, NF=0.85) cho Vbe ~ 0,32 V o 2 mA - sai so voi
+*   thuc te (~0,6 V) vi duoc fit o vung dong lon. Mach nhan Vbe phu thuoc truc tiep vao
+*   Vbe va he so nhiet cua no, nen dung model sau:
+*   - IS chon de Vbe = 0,60 V @ Ic = 2 mA, 25 C (gia tri dien hinh transistor cong suat vua)
+*   - NF=1, EG=1.11, XTI=3 (silic chuan) -> dVbe/dT ~ -2,0 mV/C
+*   - BF, VAF, RB, RC, dien dung lay tu model onsemi
+.model BD139 NPN(IS=1.7E-13 NF=1 BF=222.7 VAF=36.4 IKF=0.166 ISE=1E-15 NE=1.5 BR=1.35
++ NR=1 RB=26.9 RC=1.04 EG=1.11 XTI=3 XTB=1.5 CJE=1E-11 CJC=1E-11 TF=1E-9 TR=1E-7)
+*
+* 1N4148 - diode tin hieu (thu vien chuan LTspice standard.dio)
+.model 1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n)
+*
+* 1N5822 - Schottky 3 A 40 V. Hieu chinh theo datasheet:
+*   VF ~ 0,38 V @ 1 A ; VF ~ 0,525 V @ 3 A (max datasheet)
+.model 1N5822 D(IS=4.1E-7 RS=0.04 N=1.0 CJO=400p M=0.5 VJ=0.4 BV=40 IBV=1m EG=0.69 XTI=2)
+*
+* BZX55C18 - zener 18 V 0,5 W (Vz = 18 V @ Iz = 5 mA)
+.model BZX55C18 D(IS=1E-14 N=1 RS=1 BV=17.9 IBV=1m NBV=1.5 CJO=50p)
+*
+* Relay SRD-24VDC-SL-C (Songle) - tiep diem: cong tac dieu khien bang ap tren cuon day
+*   Cuon day 1600 ohm (khai bao o than mach). Hut <= 75% = 18 V, nha >= 10% = 2,4 V
+*   SW: dong khi V > VT+VH = 18 V, mo khi V < VT-VH = 2,4 V
+.model SWREL SW(VT=10.2 VH=7.8 RON=0.05 ROFF=1E8)

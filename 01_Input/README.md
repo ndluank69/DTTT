@@ -4,7 +4,7 @@
 **Đầu vào:** Đề bài (`00_TaiLieu/DeBai/`).
 
 ## Đầu ra bắt buộc
-- [x] `01_Input_v1.3.md` — bảng thông số đầu vào (mẫu bên dưới)
+- [x] `01_Input_v1.5.md` — bảng thông số đầu vào (mẫu bên dưới)
 
 ## Mẫu bảng thông số Input
 

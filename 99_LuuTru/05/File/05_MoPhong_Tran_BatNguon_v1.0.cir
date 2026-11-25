@@ -1,0 +1,13 @@
+* Tran: bat nguon 0 -> 24 V trong 1 ms, khong tin hieu (#9)
+* Sinh tu 05_ChayMoPhong_v1.0.py - than mach: 05_MachChinh_v1.0.cir
+.param RV1=1921.25 RV2=153.54 VOL=1.00000 RLOAD=8.0
+.include 05_MachChinh_v1.0.cir
+.include Models/05_ThuVienModel_v1.0.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADP J2P 0 PWL(0 0 1m 24.0)
+VL JT 0 DC 0
+VR JR 0 DC 0
+.tran 20u 1.5 0 20u uic
+.end

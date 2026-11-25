@@ -1,0 +1,13 @@
+* Tran: 1 kHz, 0,5 Vrms, chinh am luong ra 5 W (O1)
+* Sinh tu 05_ChayMoPhong_v1.0.py - than mach: 05_MachChinh_v1.0.cir
+.param RV1=1921.25 RV2=153.54 VOL=0.86730 RLOAD=8.0
+.include 05_MachChinh_v1.0.cir
+.include Models/05_ThuVienModel_v1.0.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADP J2P 0 DC 24.0
+VL JT 0 DC 0 SIN(0 0.707107 1000.0) AC 1
+VR JR 0 DC 0 SIN(0 0.707107 1000.0) AC 1
+.tran 1u 0.06 0.048 1u
+.end

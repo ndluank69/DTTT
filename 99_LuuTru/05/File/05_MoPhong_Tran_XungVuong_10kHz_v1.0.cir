@@ -1,0 +1,13 @@
+* Tran: xung vuong 10 kHz, ra ~1 V dinh (on dinh)
+* Sinh tu 05_ChayMoPhong_v1.0.py - than mach: 05_MachChinh_v1.0.cir
+.param RV1=1921.25 RV2=153.54 VOL=1.00000 RLOAD=8.0
+.include 05_MachChinh_v1.0.cir
+.include Models/05_ThuVienModel_v1.0.lib
+.include Models/TIP122.lib
+.include Models/TIP127.lib
+.options reltol=1e-4 abstol=1e-10 vntol=1e-7 temp=25 tnom=25
+VADP J2P 0 DC 24.0
+VL JT 0 DC 0 PULSE(-0.06752 0.06752 0 100n 100n 49.9u 100u)
+VR JR 0 DC 0 PULSE(-0.06752 0.06752 0 100n 100n 49.9u 100u)
+.tran 10n 2.2m 2m 10n
+.end

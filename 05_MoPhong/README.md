@@ -9,8 +9,8 @@
 | `KetQua/` | Ảnh chụp dạng sóng, số liệu xuất |
 
 ## Đầu ra bắt buộc
-- [ ] File mô phỏng `05_MoPhong_<TruongHop>_vX.Y.<duoi>`
-- [ ] `05_KetQuaMoPhong_vX.Y.md` — bảng kết quả (mẫu bên dưới) + ảnh trong `KetQua/`
+- [x] File mô phỏng `05_MoPhong_<TruongHop>_vX.Y.<duoi>` (ngspice `.cir`, chạy bằng `File/05_ChayMoPhong_v2.1.py`)
+- [x] `05_KetQuaMoPhong_vX.Y.md` — bảng kết quả (mẫu bên dưới) + ảnh trong `KetQua/`
 
 ## Mẫu bảng kết quả
 
@@ -22,6 +22,6 @@
 - Danh định · Input min · Input max · Tải max · (nếu có) quá độ khi bật nguồn
 
 ## Checklist hoàn thành (Gate → Bước 6)
-- [ ] Mọi Output đều được mô phỏng và **đạt**
-- [ ] Đã thử ở biên (Input min/max, tải max)
-- [ ] Nếu phải sửa nguyên lý ⇒ đã quay lại Bước 4, tăng phiên bản, ghi `NHAT_KY.md`
+- [x] Mọi Output đều được mô phỏng và **đạt** — v2.1 (Rev 2.1): O1–O7, O9 đạt. O8 (nhiệt độ) không mô phỏng được, đo ở Bước 6/9
+- [x] Đã thử ở biên (Input min/max, nguồn ±5%, nhiệt độ, bật/tắt nguồn)
+- [x] Nếu phải sửa nguyên lý ⇒ đã quay lại Bước 4, tăng phiên bản, ghi `NHAT_KY.md` (Rev 1.0 → Rev 2.0)

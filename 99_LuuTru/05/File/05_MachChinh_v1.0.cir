@@ -1,0 +1,60 @@
+* 05_MachChinh_v1.0.cir - Mach khuech dai 5 W / 8 ohm (than mach, dung .include)
+* Nguon goc: 04_SoDoNguyenLy/KiCad/KhuechDai5W.kicad_sch Rev 1.0
+*   (kicad-cli sch export netlist --format spice), ten nut giu nguyen nhu so do.
+*
+* File nay KHONG chua nguon. File truong hop (05_MoPhong_*.cir) phai khai bao:
+*   .param RV1=..  RV2=..  VOL=..  RLOAD=..   (gia tri trimmer/bien tro, tai)
+*   nguon tin hieu vao nut JT (Tip, kenh L) va JR (Ring, kenh R)
+*   nguon adapter vao nut J2P (cuc + jack DC J2)
+*
+* Thay the khi mo phong:
+*   J1 (jack 3.5 mm) -> nguon VL, VR o file truong hop
+*   J2 (jack DC)     -> nguon VADP 24 V o file truong hop
+*   J3 + loa         -> RLOAD (dien tro 8 ohm)
+*   F1 (cau chi)     -> RF1 0,05 ohm (dien tro nguoi cua cau chi T1,5 A)
+*   TP1..TP3, PWR_FLAG -> bo qua (khong co dien)
+*   RV1 (2k): chan 1 -> R2, chan 2+3 -> GND  => dien tro = RV1
+*   RV2 (500): chan 1 -> D3, chan 2+3 -> B2  => dien tro = RV2
+*   RV3 (A10K): VOL = vi tri con chay (1 = max, 0 = min)
+
+* ---- K0: Nguon ----
+RF1   J2P   N_F1  0.05
+D4    N_F1  VCC   1N5822
+C4    VCC   0     2200u
+C5    VCC   0     100n
+
+* ---- K1: Mach vao (cong L+R, am luong, ghep) ----
+R6    JT    SUM   10k
+R7    JR    SUM   10k
+RV3A  SUM   WIP   {max(10k*(1-VOL),0.01)}
+RV3B  WIP   0     {max(10k*VOL,0.01)}
+C1    C1P   WIP   10u
+R8    C1P   B     1k
+
+* ---- K2: Tang khuech dai dien ap Q3 + bootstrap ----
+Q3    B2    B     E3    BC547C
+R4    E3    0     22
+R3    VCC   X     1.8k
+R5    X     B1    1.8k
+C3    X     M     100u
+R1    M     B     120k
+R2    B     R2P   6.8k
+RV1   R2P   0     {max(RV1,0.01)}
+
+* ---- K3: Phan cuc AB ----
+D1    B1    N_D1  1N4148
+D2    N_D1  N_D2  1N4148
+D3    N_D2  N_D3  1N4148
+RV2   N_D3  B2    {max(RV2,0.01)}
+
+* ---- K4: Tang cong suat day keo ----
+XQ1   VCC   B1    E1    tip122
+XQ2   0     B2    E2    tip127
+R9    E1    M     0.47
+R10   M     E2    0.47
+
+* ---- K5: Ngo ra ----
+C2    M     OUT   2200u
+RL    OUT   0     {RLOAD}
+R11   OUT   N_Z   10
+C6    N_Z   0     100n

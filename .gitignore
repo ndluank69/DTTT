@@ -34,3 +34,6 @@ Thumbs.db
 # draw.io (file tạm khi đang mở)
 *.dtmp
 .$*
+
+# Python
+__pycache__/

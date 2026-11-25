@@ -1,0 +1,77 @@
+* 05_MachChinh_v2.1.cir - Mach khuech dai 5 W / 8 ohm, nguyen ly Rev 2.1 (than mach, .include)
+* Rev 2.1: D5 BZX55C18 -> BZX55C16, R15 56k -> 68k (van de #14: bien adapter toi thieu cua relay)
+* Thay doi so voi Rev 1.0 (xem 05_KetQuaMoPhong_v1.0 muc 4):
+*   A. R2 6,8k -> 7,5k (RV1 chinh V_M o giua hanh trinh)
+*   B. K3: bo D1-D3 + RV2 cu, thay bang mach nhan Vbe Q4 (BD139 tren tan nhiet)
+*   C. Them K6: relay tre loa (dong sau ~2 s, nha khi mat nguon adapter)
+*
+* File nay KHONG chua nguon. File truong hop (05_MoPhong_*.cir) phai khai bao:
+*   .param RV1=..  RV2=..  VOL=..  RLOAD=..
+*   nguon tin hieu vao nut JT (Tip, L) va JR (Ring, R); nguon adapter vao nut J2P
+*
+* Thay the khi mo phong:
+*   J1 -> nguon VL, VR · J2 -> nguon VADP · J3 + loa -> RLOAD (8 ohm)
+*   F1 -> RF1 0,05 ohm · TP, PWR_FLAG -> bo qua
+*   RV1 (2k): chan 1 -> R2, chan 2+3 -> GND       => dien tro = RV1
+*   RV2 (500): chan 1 -> R13, chan 2+3 -> B2 (E Q4) => dien tro = RV2
+*   RV3 (A10K): VOL = vi tri con chay (1 = max)
+*   K1 (relay): cuon day 1600 ohm + cong tac SW dieu khien bang ap tren cuon day.
+*     Trang thai dau ON de phan tich AC thay relay dong. Khi bat nguon tu 0 V,
+*     ap cuon day = 0 < 2,4 V nen relay mo ngay tu buoc dau.
+
+* ---- K0: Nguon ----
+RF1   J2P   N_F1  0.05
+D4    N_F1  VCC   1N5822
+C4    VCC   0     2200u
+C5    VCC   0     100n
+
+* ---- K1: Mach vao ----
+R6    JT    SUM   10k
+R7    JR    SUM   10k
+RV3A  SUM   WIP   {max(10k*(1-VOL),0.01)}
+RV3B  WIP   0     {max(10k*VOL,0.01)}
+C1    C1P   WIP   10u
+R8    C1P   B     1k
+
+* ---- K2: Khuech dai dien ap Q3 + bootstrap ----
+Q3    B2    B     E3    BC547C
+R4    E3    0     22
+R3    VCC   X     1.8k
+R5    X     B1    1.8k
+C3    X     M     100u
+R1    M     B     120k
+R2    B     R2P   7.5k
+RV1   R2P   0     {max(RV1,0.01)}
+
+* ---- K3: Phan cuc AB - mach nhan Vbe (Q4 gan tren tan nhiet) ----
+Q4    B1    N_Q4B B2    BD139
+R12   B1    N_Q4B 2.2k
+R13   N_Q4B N_R13 560
+RV2   N_R13 B2    {max(RV2,0.01)}
+
+* ---- K4: Tang cong suat ----
+XQ1   VCC   B1    E1    tip122
+XQ2   0     B2    E2    tip127
+R9    E1    M     0.47
+R10   M     E2    0.47
+
+* ---- K5: Ngo ra ----
+C2    M     OUT   2200u
+R11   OUT   N_Z   10
+C6    N_Z   0     100n
+R17   OUT   0     150
+
+* ---- K6: Relay tre loa ----
+D1    N_F1  S     1N4148
+R14   S     0     10k
+R15   S     T     68k
+C7    T     0     22u
+D2    T     S     1N4148
+D5    N_Q5B T     BZX55C16
+R16   N_Q5B 0     47k
+Q5    N_RC  N_Q5B N_Q6B BC547C
+Q6    N_RC  N_Q6B 0     BC547C
+RK1   VCC   N_RC  1600
+D3    N_RC  VCC   1N4148
+SK1   OUT   SPK   VCC   N_RC  SWREL ON
+RL    SPK   0     {RLOAD}
