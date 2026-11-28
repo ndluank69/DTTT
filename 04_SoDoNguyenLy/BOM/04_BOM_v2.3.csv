@@ -1,0 +1,41 @@
+STT,Ky_hieu,Gia_tri,Footprint,So_luong,Ma_LK,Ghi_chu
+1,Q1,TIP122,TO-220,1,TIP122,Darlington NPN 100V 5A - gắn tản nhiệt
+2,Q2,TIP127,TO-220,1,TIP127,Darlington PNP 100V 5A - gắn tản nhiệt
+3,Q3 Q5 Q6,BC547C,TO-92,3,BC547C,hFE 420-800 (thay thế: BC550C / BC549C). Q5 Q6 = Darlington kích relay
+4,Q4,BD139,TO-126,1,BD139,Nhân Vbe - gắn chung tản nhiệt Q1 Q2 (đệm mica)
+5,D1 D2 D3,1N4148,DO-35,3,1N4148,Mua bản chân cắm DO-35 (không phải FDLL4148 dán). K6: lấy mẫu VADP / xả C7 / dập xung cuộn relay
+6,D4,1N5822,DO-201AD,1,1N5822,Schottky 3A 40V chống ngược cực
+7,D5,BZX55C16,DO-35,1,BZX55C16,Zener 16V 0.5W - ngưỡng trễ relay (Rev 2.1: 18V -> 16V)
+8,R1,120k,Trở 1/4W 1%,1,,Hồi tiếp M -> B. Màng kim loại 1%
+9,R2,6.2k,Trở 1/4W 1%,1,,Phân cực base Q3 (Rev 2.2: 7.5k -> 6.2k). Màng kim loại 1%
+10,R3 R5,1.8k,Trở 1/4W,2,,Bootstrap
+11,R4,22,Trở 1/4W,1,,Emitter Q3
+12,R6 R7,10k,Trở 1/4W,2,,Cộng L+R
+13,R8,1k,Trở 1/4W,1,,R_vào
+14,R9 R10,0.47,Trở công suất 2W,2,,Re tầng ra
+15,R11,10,Trở 1/2W,1,,Zobel
+16,R12,2.2k,Trở 1/4W,1,,Nhân Vbe C-B
+17,R13,560,Trở 1/4W,1,,Nhân Vbe B-E (nối tiếp RV2)
+18,R14,10k,Trở 1/4W,1,,Xả nút S (K6)
+19,R15,68k,Trở 1/4W,1,,Định thời trễ relay (R15 x C7 -> ~2 s). Rev 2.1: 56k -> 68k
+20,R16,47k,Trở 1/4W,1,,Kéo base Q5 về GND
+21,R17,150,Trở công suất 1W,1,,Nạp C2 khi relay hở
+22,RV1,5k,Trimmer 3296W,1,3296W-502,Chỉnh điểm giữa 12.2V (Rev 2.2: 2k -> 5k)
+23,RV2,500,Trimmer 3296W,1,3296W-501,Chỉnh dòng tĩnh - ĐỂ 500 Ω (TỐI ĐA) KHI BẬT LẦN ĐẦU
+24,RV3,A10K,Biến trở log 9mm/16mm,1,,Âm lượng
+25,C1,10uF/25V,Điện phân D5,1,,Ghép vào - cực (+) về phía R8
+26,C2,2200uF/35V,Điện phân D16,1,,Tụ ra loa
+27,C3,100uF/35V,Điện phân D8,1,,Bootstrap - cực (+) về phía R3/R5
+28,C4,2200uF/35V,Điện phân D16,1,,Lọc nguồn
+29,C5,100nF,Tụ gốm/film P5,1,,Lọc nguồn cao tần
+30,C6,100nF/100V,Tụ film P5,1,,Zobel
+31,C7,22uF/35V,Điện phân D5,1,,Định thời trễ relay
+32,K1,SRD-24VDC-SL-C,Relay Songle SRD (Form C),1,SRD-24VDC-SL-C,Đúng loại 24VDC - SL (0.36W 1600 Ω). Cuộn ~14 mA - dùng tiếp điểm NO cho loa
+33,F1,T1.5A,Cầu chì 5x20 + đế,1,,Loại chậm
+34,J1,Jack 3.5mm PJ-320E,Jack_3.5mm_PJ320E_Horizontal (chân cắm),1,PJ-320E,Ngõ vào điện thoại. Jack cái 4 cực (TRRS) chân cắm; cắm dây 3 cực (TRS) bình thường vì R2 và S cùng nối GND. Rev 2.3: thay CUI SJ1-3523N
+35,J2,Jack DC 5.5x2.1,DC-005,1,,Ngõ vào adapter 24V
+36,J3,Domino 2 chân,Terminal P5.08,1,,Ngõ ra loa
+37,HS1,Tản nhiệt TO-220,≤7 °C/W (chung cho Q1 Q2 Q4),1,,Kèm 3 đệm mica + ống lót + keo tản nhiệt
+38,TP1 TP2 TP3,Test point,TestPoint_Loop_D2.50mm,3,,TP1=M (điểm giữa) · TP2=E1 · TP3=GND
+39,LS1,Loa 8Ω ≥10W,Ngoài mạch,1,,
+40,PS1,Adapter 24V ≥1.5A,Ngoài mạch,1,,Jack 5.5x2.1 dương giữa

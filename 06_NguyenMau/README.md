@@ -7,6 +7,7 @@
 |---|---|
 | `HinhAnh/` | Ảnh mạch cắm, ảnh dao động ký |
 | `DoDac/` | Bảng số liệu đo (`06_DoDac_YYYY-MM-DD.xlsx/.csv`) |
+| `File/` | Script, file thử: `06_TaoSineThu_v1.0.m` (MATLAB, tạo WAV sine 50 Hz / 100 Hz / 1 kHz để đo mức vào I1) |
 
 ## Đầu ra bắt buộc
 - [ ] Ảnh mạch nguyên mẫu đang hoạt động
